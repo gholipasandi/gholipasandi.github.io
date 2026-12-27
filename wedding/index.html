@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>جشن عروسی  زهرا و مجید </title>
-<meta name="description" content="جشن عروسی  زهرا و مجید  | سه‌شنبه 15 دی 1405، ساعت 7 عصر">
+<title>جشن عروسی زهرا و مجید </title>
+<meta name="description" content="جشن عروسی زهرا و مجید | سه‌شنبه 15 دی 1405، ساعت 7 عصر">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gholipasandi.ir/">
 <meta property="og:image" content="https://gholipasandi.ir/wedding/cover.jpg">
@@ -12,8 +12,8 @@
 <meta property="og:image:width" content="720">
 <meta property="og:image:height" content="1280">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="جشن عروسی  زهرا و مجید ">
-<meta property="og:description" content="جشن عروسی  زهرا و مجید  | سه‌شنبه 15 دی 1405، ساعت 7 عصر">
+<meta property="og:title" content="جشن عروسی زهرا و مجید ">
+<meta property="og:description" content="جشن عروسی زهرا و مجید | سه‌شنبه 15 دی 1405، ساعت 7 عصر">
 <!-- فونت نستعلیق فقط با حروف همین متن دانلود می‌شود؛ اگر متن را عوض کردید، پارامتر text را هم به‌روز کنید -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap&text=به نام خداوند حکیم زهرا و مجید تالار تشریفاتی ساعی" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
@@ -70,6 +70,8 @@ body{display:flex;justify-content:center;align-items:center;background:var(--bg)
 .stage::after{z-index:3;background:radial-gradient(ellipse 80% 66% at 50% 50%,transparent 52%,rgba(132,94,38,.3) 100%)}
 .sheen{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(115deg,transparent 40%,rgba(255,238,180,.9) 50%,transparent 60%) 120% 0/300% 100%;animation:sheen 7s ease-in-out infinite}
 @keyframes sheen{to{background-position:-30% 0}}
+.guest:not([hidden]){display:block;color:var(--gold);font-size:max(4.6cqw,16px);line-height:1.9;margin-bottom:.3em}
+#invitee{line-height:1.9;margin-bottom:.6em}
 </style>
 </head>
 <body>
@@ -130,8 +132,9 @@ body{display:flex;justify-content:center;align-items:center;background:var(--bg)
     </g>
   </svg>
   <section class="cover">
-    <p>دعوت به جشن عروسی</p>
-    <h1 class="nast">زهرا و مجید</h1>
+    <strong class="guest" id="guest" hidden></strong>
+    <p id="invitee">دعوت به جشن عروسی</p>
+    <h1 class="nast" id="couple">زهرا و مجید</h1>
     <button class="btn" id="openBtn">گشودن دعوت‌نامه</button>
   </section>
   <section class="oval">
@@ -145,7 +148,16 @@ body{display:flex;justify-content:center;align-items:center;background:var(--bg)
   <button class="snd" id="snd" aria-label="قطع و وصل آهنگ" aria-pressed="true" hidden>♪</button>
 </main>
 
+<script src="guests.js"></script>
 <script>
+// نام مهمان از دنبالهٔ لینک (مثلاً ?gu76) خوانده می‌شود
+const code = (location.search.slice(1) || location.hash.slice(1)).split(/[&=]/)[0];
+if (typeof GUESTS !== 'undefined' && Object.prototype.hasOwnProperty.call(GUESTS, code)) {
+  document.getElementById('guest').textContent = GUESTS[code];
+  document.getElementById('guest').hidden = false;
+  document.getElementById('invitee').textContent = 'شما به جشن عروسی زهرا و مجید دعوتید.';
+  document.getElementById('couple').hidden = true;
+}
 // لینک دقیق لوکیشن تالار را اینجا قرار دهید
 const MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("تالار تشریفاتی ساعی");
 const $ = id => document.getElementById(id);
