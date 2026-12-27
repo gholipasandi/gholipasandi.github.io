@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جشن عروسی زهرا و مجید </title>
+<meta name="description" content="جشن عروسی زهرا و مجید | سه‌شنبه 15 دی 1405، ساعت 7 عصر">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gholipasandi.ir/">
+<meta property="og:image" content="https://gholipasandi.ir/wdding/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="جشن عروسی زهرا و مجید ">
+<meta property="og:description" content="جشن عروسی زهرا و مجید  | سه‌شنبه 15 دی 1405، ساعت 7 عصر">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2eade;--ink:#2f4d3c;--gold:#8a6520;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{display:flex;justify-content:center;align-items:center;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;text-align:center;overflow:hidden}
+.stage{position:relative;width:min(100%,56.25vh);width:min(100%,56.25dvh);aspect-ratio:9/16;container-type:inline-size;overflow:hidden}
+.stage>video,.stage>img,.stage>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage>img{opacity:0;transition:opacity 1.2s}
+.ended>img{opacity:1}
+canvas{pointer-events:none;opacity:0;transition:opacity 2s}
+.show canvas{opacity:1}
+.nast{font-family:'Noto Nastaliq Urdu',serif}
+.cover{position:absolute;left:12%;right:12%;bottom:4%;padding:3cqw 4cqw 4cqw;border-radius:30px;background:rgba(253,249,242,.9);border:1px solid #c5a25a;box-shadow:0 8px 30px rgba(80,60,20,.2);transition:opacity .8s,visibility .8s}
+.cover p{font-size:max(3.4cqw,12px)}
+.cover h1{font-size:8cqw;line-height:2;color:var(--gold)}
+.open .cover{opacity:0;visibility:hidden}
+.btn{display:inline-block;padding:.6em 1.6em;border:0;border-radius:40px;background:var(--ink);color:#fdf9f2;font:500 1em Vazirmatn,Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.cover .btn{font-size:max(3.8cqw,14px);animation:pulse 2.4s infinite}
+.btn:focus-visible,.snd:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.oval{position:absolute;left:24%;right:24%;top:26%;height:48%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:max(3cqw,11px);visibility:hidden}
+.show .oval{visibility:visible}
+.oval>*{white-space:nowrap;opacity:0;transform:translateY(12px);filter:blur(5px);transition:opacity 1s var(--d),transform 1s var(--d),filter 1s var(--d)}
+.show .oval>*{opacity:1;transform:none;filter:none}
+.god{font-size:1.25em;line-height:2.2;color:var(--gold)}
+.poem{line-height:1.75}
+.names{font-size:2.5em;line-height:1.9;font-weight:700;color:var(--gold)}
+.date{font-size:1.1em;line-height:1.8;font-weight:500;border-block:1px solid #c5a25a;padding:.2em 1em}
+.venue{font-size:1.2em;line-height:2.4}
+.ic{display:inline-block;width:1.2em;height:1.2em;vertical-align:middle;margin-inline-end:6px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snd{position:absolute;top:10px;left:10px;width:40px;height:40px;border-radius:50%;border:1px solid #c5a25a;background:rgba(253,249,242,.9);color:var(--gold);font-size:1.3rem;cursor:pointer}
+.snd[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,77,60,.5)}70%,100%{box-shadow:0 0 0 14px transparent}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <video id="vid" src="intro.mp4" poster="poster.jpg" muted playsinline preload="auto"></video>
+  <img src="hero.webp" alt="قاب گل‌دوزی‌شده">
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <section class="cover">
+    <p>دعوت به جشن عروسی</p>
+    <h1 class="nast">زهرا و مجید</h1>
+    <button class="btn" id="openBtn">گشودن دعوت‌نامه</button>
+  </section>
+  <section class="oval">
+    <p class="nast god" style="--d:.2s">به نام خداوند حکیم</p>
+    <p class="poem" style="--d:.7s">به سنت عشق<br>گرد هم می‌آییم<br>آنجا که دوست داشتن<br>تنها کلام زندگی است</p>
+    <h2 class="nast names" style="--d:1.3s">زهرا و مجید</h2>
+    <p class="date" style="--d:1.9s">سه‌شنبه 15 دی 1405<br><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>ساعت 7 عصر</p>
+    <p class="nast venue" style="--d:2.4s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>تالار تشریفاتی ساعی</p>
+    <a class="btn" id="map" target="_blank" rel="noopener" style="--d:2.9s">موقعیت تالار</a>
+  </section>
+  <button class="snd" id="snd" aria-label="قطع و وصل آهنگ" aria-pressed="true" hidden>♪</button>
+</main>
+<script>
+// لینک دقیق لوکیشن تالار را اینجا قرار دهید
+const MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("تالار تشریفاتی ساعی");
+const $ = id => document.getElementById(id);
+$('map').href = MAP_URL;
+// والس آرام و شاد (حدود ۲۲ ثانیه) که تکرار می‌شود؛ هر نت: [زیروبم، تعداد ضرب]
+const C = [48,64,67], G = [43,62,67], Am = [45,64,69], Em = [52,64,67], F = [41,65,69], Dm = [50,65,69];
+const CH = [C,G,Am,Em,F,C,Dm,G, C,G,Am,Em,F,G,C,C];
+const MEL = [
+  [[76,2],[79,1]], [[74,2],[71,1]], [[72,1],[76,1],[81,1]], [[79,3]],
+  [[81,2],[77,1]], [[79,2],[76,1]], [[77,1],[76,1],[74,1]], [[74,3]],
+  [[76,2],[79,1]], [[86,2],[83,1]], [[84,2],[81,1]], [[79,3]],
+  [[81,1],[84,1],[81,1]], [[79,1],[77,1],[74,1]], [[72,2],[76,1]], [[72,3]]
+];
+let ac, next, playing = false;
+function note(m, t, v, len){
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.value = 440 * 2 ** ((m - 69) / 12);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(v, t + .02);
+  g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(g).connect(ac.destination);
+  o.start(t); o.stop(t + len);
+}
+function phrase(){
+  const B = .46;
+  MEL.forEach((bar, i) => {
+    const t = next + i * 3 * B, [bass, a, b] = CH[i];
+    let at = t;
+    bar.forEach(([m, beats]) => {
+      note(m, at, .1, beats * B + .9);
+      note(m + 12, at, .018, .6);
+      at += beats * B;
+    });
+    note(bass, t, .09, 3 * B + .3);
+    [1, 2].forEach(j => { note(a, t + j * B, .028, .7); note(b, t + j * B, .028, .7); });
+  });
+  next += 48 * B;
+}
+function setMusic(on){
+  playing = on;
+  on ? ac.resume() : ac.suspend();
+  $('snd').setAttribute('aria-pressed', on);
+}
+function startMusic(){
+  const A = window.AudioContext || window.webkitAudioContext;
+  if (!A) return;
+  ac = new A(); next = ac.currentTime + .3;
+  phrase(); setMusic(true); $('snd').hidden = false;
+  setInterval(() => { if (next - ac.currentTime < 1) phrase(); }, 500);
+}
+$('snd').onclick = () => setMusic(!playing);
+document.addEventListener('visibilitychange', () => { if (ac && playing) document.hidden ? ac.suspend() : ac.resume(); });
+
+const stage = $('stage'), vid = $('vid');
+const show = () => stage.classList.add('show');
+const finish = () => { show(); stage.classList.add('ended'); };
+vid.ontimeupdate = () => { if (vid.currentTime > 6) show(); };
+vid.onended = vid.onerror = finish;
+$('openBtn').onclick = () => {
+  stage.classList.add('open');
+  vid.play().catch(finish);
+  startMusic();
+  setTimeout(finish, 11000);
+};
+
+const c = $('petals'), x = c.getContext('2d');
+c.width = 360; c.height = 640;
+const P = Array.from({length: 22}, () => ({x: Math.random()*360, y: Math.random()*640, r: Math.random()*2.5+2, s: Math.random()*.4+.2, p: Math.random()*6.28}));
+(function draw(t = 0){
+  x.clearRect(0,0,360,640);
+  for (const d of P){
+    d.y += d.s; d.x += Math.sin(t/1300 + d.p)*.3;
+    if (d.y > 645) { d.y = -5; d.x = Math.random()*360; }
+    x.fillStyle = d.p > 3 ? 'rgba(226,150,160,.65)' : 'rgba(197,162,90,.55)';
+    x.beginPath(); x.ellipse(d.x, d.y, d.r, d.r*.6, t/900 + d.p, 0, 6.29); x.fill();
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
