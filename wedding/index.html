@@ -155,7 +155,7 @@ const code = (location.search.slice(1) || location.hash.slice(1)).split(/[&=]/)[
 if (typeof GUESTS !== 'undefined' && Object.prototype.hasOwnProperty.call(GUESTS, code)) {
   document.getElementById('guest').textContent = GUESTS[code];
   document.getElementById('guest').hidden = false;
-  document.getElementById('invitee').textContent = 'شما به جشن عروسی زهرا و مجید دعوتید.';
+  document.getElementById('invitee').textContent = 'شما به جشن عروسی زهرا و مجید دعوتید. در آغاز قصه مشترکمان، با حضورتان شادی ما را کامل کنید.';
   document.getElementById('couple').hidden = true;
 }
 // لینک دقیق لوکیشن تالار را اینجا قرار دهید
