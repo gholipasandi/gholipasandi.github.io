@@ -216,7 +216,7 @@ const stage = $('stage');
 // اگر فایل music.mp3 کنار index.html باشد، همان به‌جای ملودی پخش می‌شود
 let song = null;
 // فایل آهنگ از ابتدا کامل دانلود می‌شود؛ اگر دانلود نشود song خالی می‌ماند
-fetch('https://www.image2url.com/r2/default/audio/1798734098283-025a7caa-9391-461c-a571-9fef54109e64.mp3')
+fetch('music.mp3')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
   .then(b => {
     const a = new Audio(URL.createObjectURL(b));
