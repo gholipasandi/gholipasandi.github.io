@@ -214,17 +214,33 @@ document.addEventListener('visibilitychange', () => { if (ac && playing) documen
 
 const stage = $('stage');
 // اگر فایل music.mp3 کنار index.html باشد، همان به‌جای ملودی پخش می‌شود
-let song = new Audio('music.mp3');
-song.loop = true; song.preload = 'auto';
-song.onerror = () => { song = null; };
+let song = null;
+// فایل آهنگ از ابتدا کامل دانلود می‌شود؛ اگر دانلود نشود song خالی می‌ماند
+fetch('music.mp3')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+  .then(b => {
+    const a = new Audio(URL.createObjectURL(b));
+    a.loop = true;
+    a.oncanplay = () => { song = a; };
+    a.onerror = () => { song = null; };
+  })
+  .catch(() => {});
+function playMelody(){
+  song = null;
+  if (ac) return;
+  $('snd').onclick = () => setMusic(!playing);
+  startMusic();
+}
 function playSong(){
-  song.play(); $('snd').hidden = false;
+  $('snd').hidden = false;
+  $('snd').setAttribute('aria-pressed', true);
   $('snd').onclick = () => { song.paused ? song.play() : song.pause(); $('snd').setAttribute('aria-pressed', !song.paused); };
+  song.play().catch(playMelody);
 }
 document.addEventListener('visibilitychange', () => { if (!song || !stage.classList.contains('open')) return; document.hidden ? song.pause() : $('snd').getAttribute('aria-pressed') === 'true' && song.play(); });
 $('openBtn').onclick = () => {
   stage.classList.add('open');
-  song ? playSong() : startMusic();
+  song ? playSong() : playMelody();
   setTimeout(() => stage.classList.add('show'), 2300);
 };
 
